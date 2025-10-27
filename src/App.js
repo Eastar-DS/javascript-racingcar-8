@@ -1,43 +1,31 @@
 import { Console, Random } from '@woowacourse/mission-utils';
+import InputView from './views/InputView';
+import RacingGame from './models/RacingGame';
+import OutputView from './views/OutputView';
 
 class App {
   async run() {
-    // 차들 이름 입력받기
-    const inputCars = await Console.readLineAsync(
-      '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n'
-    );
+    // 차들 이름 입력받아 어레이로 반환
+    const carNames = await InputView.readCarNames();
 
-    // 차들 이름으로 오브젝트만들기
-    const inputCarsObject = {};
-    inputCars.split(',').forEach((carName) => {
-      if (carName.length > 5) {
-        throw new Error('[ERROR]');
-      }
-      inputCarsObject[carName] = '';
-    });
+    // 차들 이름으로 RacingGame 인스턴스 만들기
+    const game = new RacingGame(carNames);
+    const cars = game.getCars();
 
     // 카운트 입력받기
-    const gameCount = await Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
+    const roundCount = await InputView.readRoundCount();
 
     // 게임 실행 및 과정 출력
     Console.print('실행 결과');
-    for (let i = 0; i < gameCount; i += 1) {
-      for (const carName of Object.keys(inputCarsObject)) {
-        const randomInt = Random.pickNumberInRange(0, 9);
-        if (randomInt >= 4) {
-          inputCarsObject[carName] += '-';
-        }
-        Console.print(`${carName} : ${inputCarsObject[carName]}`);
-      }
+    for (let i = 0; i < roundCount; i += 1) {
+      const goAndStopArray = cars.map(() => Random.pickNumberInRange(0, 9));
+      game.playRound(goAndStopArray);
+      OutputView.printCars(cars);
     }
 
     // 게임 결과 출력
-    const winnerPoint = Math.max(...Object.values(inputCarsObject).map((string) => string.length));
-    Console.print(
-      `최종 우승자 : ${Object.keys(inputCarsObject)
-        .filter((carName) => inputCarsObject[carName].length === winnerPoint)
-        .join(',')}`
-    );
+    const winners = game.getWinnerArray();
+    OutputView.printWinners(winners);
   }
 }
 
