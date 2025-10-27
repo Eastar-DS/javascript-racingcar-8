@@ -22,7 +22,7 @@ class RacingGame {
   getWinnerArray() {
     // 게임 결과 출력
     const winnerPosition = Math.max(...this.#cars.map((car) => car.getPosition()));
-    return this.#cars.filter((car) => car.getPosition === winnerPosition);
+    return this.#cars.filter((car) => car.getPosition() === winnerPosition);
   }
 
   #validateGoAndStopArray(goAndStopArray) {
