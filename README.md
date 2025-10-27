@@ -32,9 +32,9 @@ src/
 ### 구현
 
 - [x] Car, RacingGame 모델 구현
-- [ ] 모델 테스트 작성
-- [ ] InputView 구현
-- [ ] InputView 테스트 작성
-- [ ] OutputView 구현
+- [x] 모델 테스트 작성
 - [ ] OutputView 테스트 작성
+- [ ] OutputView 구현
+- [ ] InputView 테스트 작성
+- [ ] InputView 구현
 - [ ] App.js 구현
