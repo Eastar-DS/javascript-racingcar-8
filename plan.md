@@ -43,16 +43,16 @@ __tests__/
 ## ✅ 구현 기능 목록
 
 ### 1단계: 입력 검증 로직 구현 (InputValidator)
-- [ ] 테스트: 자동차 이름이 빈 문자열일 경우 "[ERROR]"로 시작하는 Error 발생
-- [ ] 테스트: 자동차 이름이 5자를 초과할 경우 Error 발생
+- [x] 테스트: 자동차 이름이 빈 문자열일 경우 "[ERROR]"로 시작하는 Error 발생
+- [x] 테스트: 자동차 이름이 5자를 초과할 경우 Error 발생
   - 예: "pobi,javaji" → Error (javaji는 6자)
-- [ ] 테스트: 중복된 자동차 이름이 있을 경우 Error 발생
+- [x] 테스트: 중복된 자동차 이름이 있을 경우 Error 발생
   - 예: "pobi,pobi" → Error
-- [ ] 테스트: 시도 횟수가 숫자가 아닌 경우 Error 발생
+- [x] 테스트: 시도 횟수가 숫자가 아닌 경우 Error 발생
   - 예: "abc" → Error
-- [ ] 테스트: 시도 횟수가 0 이하인 경우 Error 발생
+- [x] 테스트: 시도 횟수가 0 이하인 경우 Error 발생
   - 예: "0", "-1" → Error
-- [ ] 구현: InputValidator 클래스 (validateCarNames, validateRoundCount)
+- [x] 구현: InputValidator 클래스 (validateCarNames, validateRoundCount)
 
 ---
 
