@@ -82,7 +82,7 @@ __tests__/
 ---
 
 ### 4단계: 입력 뷰 구현 (InputView)
-- [ ] 구현: InputView 클래스
+- [x] 구현: InputView 클래스
   - static async readCarNames(): "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)" 출력 후 입력 받기
   - static async readRoundCount(): "시도할 횟수는 몇 회인가요?" 출력 후 입력 받기
   - MissionUtils.Console.readLineAsync 사용
@@ -90,13 +90,13 @@ __tests__/
 ---
 
 ### 5단계: 출력 뷰 구현 (OutputView)
-- [ ] 테스트: 실행 결과 메시지 출력 ("실행 결과")
-- [ ] 테스트: 자동차 위치 출력 형식 확인
+- [x] 테스트: 실행 결과 메시지 출력 ("실행 결과")
+- [x] 테스트: 자동차 위치 출력 형식 확인
   - 예: "pobi : ---" (position이 3일 때)
-- [ ] 테스트: 우승자 출력 형식 확인
+- [x] 테스트: 우승자 출력 형식 확인
   - 단일 우승자: "최종 우승자 : pobi"
   - 복수 우승자: "최종 우승자 : pobi, jun"
-- [ ] 구현: OutputView 클래스
+- [x] 구현: OutputView 클래스
   - static printResultMessage(): "실행 결과" 출력
   - static printRoundResult(cars): 각 자동차의 "이름 : ---" 형식 출력
   - static printWinners(winners): "최종 우승자 : 이름1, 이름2" 형식 출력
