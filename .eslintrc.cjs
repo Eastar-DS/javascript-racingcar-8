@@ -77,7 +77,12 @@ module.exports = {
     // Classes & Constructors (9.x)
     'no-useless-constructor': 'error', // 9.4: 불필요한 생성자 금지
     'no-dupe-class-members': 'error', // 9.5: 중복 클래스 멤버 금지
-    'class-methods-use-this': 'error', // 9.6: this를 사용하지 않는 클래스 메서드 금지
+    'class-methods-use-this': [
+      'error',
+      {
+        exceptMethods: ['run', 'start'],
+      },
+    ], // 9.6: this를 사용하지 않는 클래스 메서드 금지 (Controller 진입점 예외)
 
     // Modules (10.x)
     'no-duplicate-imports': 'error', // 10.4: 중복 import 금지

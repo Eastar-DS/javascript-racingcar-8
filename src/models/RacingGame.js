@@ -13,9 +13,9 @@ class RacingGame {
   }
 
   playRound() {
-    // eslint-disable-next-line implicit-arrow-linebreak
-    const randomValues = this.#cars.map(() =>
-      Random.pickNumberInRange(RacingGame.MIN_RANDOM, RacingGame.MAX_RANDOM),
+    const randomValues = this.#cars.map(
+      // eslint-disable-next-line implicit-arrow-linebreak
+      () => Random.pickNumberInRange(RacingGame.MIN_RANDOM, RacingGame.MAX_RANDOM),
     );
     this.#cars.forEach((car, index) => car.move(randomValues[index]));
   }
