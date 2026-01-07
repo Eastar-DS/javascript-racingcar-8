@@ -57,10 +57,10 @@ __tests__/
 ---
 
 ### 2단계: 자동차 모델 구현 (Car)
-- [ ] 테스트: 자동차 생성 시 이름과 위치(0) 초기화
-- [ ] 테스트: 무작위 값이 4 이상일 때 전진 (position 증가)
-- [ ] 테스트: 무작위 값이 3 이하일 때 정지 (position 유지)
-- [ ] 구현: Car 클래스
+- [x] 테스트: 자동차 생성 시 이름과 위치(0) 초기화
+- [x] 테스트: 무작위 값이 4 이상일 때 전진 (position 증가)
+- [x] 테스트: 무작위 값이 3 이하일 때 정지 (position 유지)
+- [x] 구현: Car 클래스
   - constructor(name): 이름과 위치(0) 초기화
   - move(randomValue): randomValue >= 4이면 position 증가
   - getPosition(): 현재 위치 반환
